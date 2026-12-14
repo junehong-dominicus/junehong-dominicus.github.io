@@ -3,25 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SmartMembership – June Hong</title>
-  <meta name="description" content="Digital Loyalty Card Wallet">
+  <title>SmartMembership – Digital Loyalty Card Wallet for iOS</title>
+  <meta name="description" content="SmartMembership is a lightweight iOS app that digitizes your physical membership and loyalty cards. Scan QR, EAN-13, UPC-A, and Code 128 barcodes, and present crisp, scannable cards from your phone — all processed locally on your device.">
   <link rel="canonical" href="https://junehong-dominicus.github.io/marketing/SmartMembership.html">
   <meta name="theme-color" content="#0a0e14">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="June Hong">
-  <meta property="og:title" content="SmartMembership – June Hong">
-  <meta property="og:description" content="Digital Loyalty Card Wallet">
+  <meta property="og:title" content="SmartMembership – Digital Loyalty Card Wallet for iOS">
+  <meta property="og:description" content="Digitize your membership and loyalty cards and present scannable barcodes from your iPhone — private, local, and fast.">
   <meta property="og:url" content="https://junehong-dominicus.github.io/marketing/SmartMembership.html">
-  <meta property="og:image" content="https://junehong-dominicus.github.io/assets/images/physical_ai_hero.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SmartMembership – June Hong">
-  <meta name="twitter:description" content="Digital Loyalty Card Wallet">
-  <meta name="twitter:image" content="https://junehong-dominicus.github.io/assets/images/physical_ai_hero.png">
+  <meta property="og:image" content="https://junehong-dominicus.github.io/assets/images/SmartMembership_icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SmartMembership – Digital Loyalty Card Wallet for iOS">
+  <meta name="twitter:description" content="Digitize your membership and loyalty cards and present scannable barcodes from your iPhone — private, local, and fast.">
+  <meta name="twitter:image" content="https://junehong-dominicus.github.io/assets/images/SmartMembership_icon.png">
   <link rel="icon" type="image/png" href="../assets/images/JHD.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
+  <style>
+    .mkt-hero{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;margin:1.5rem 0}
+    .mkt-hero img.icon{width:112px;height:112px;border-radius:24px;border:1px solid var(--border)}
+    .mkt-tag{font-size:1.15rem;color:var(--text-muted);margin:.3rem 0 0}
+    .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin:1rem 0}
+    .feat{background:var(--bg-panel);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem}
+    .feat h3{margin:.2rem 0 .5rem;font-size:1.02rem}
+    .feat p{margin:0;color:var(--text-muted)}
+  </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5789326916093083"
      crossorigin="anonymous"></script>
 </head>
@@ -46,66 +55,64 @@
 
   <main class="article-container">
     <article>
-      <div class="article-header">
-        <h1>SmartMembership</h1>
+      <div class="mkt-hero">
+        <img class="icon" src="../assets/images/SmartMembership_icon.png" alt="SmartMembership app icon" />
+        <div>
+          <h1 style="margin:0">SmartMembership</h1>
+          <p class="mkt-tag">Digital loyalty card wallet for iOS — slim wallet, organized cards.</p>
+        </div>
       </div>
-      
-      <p><strong>Digital Loyalty Card Wallet</strong></p>
-      <p>SmartMembership is a lightweight and efficient iOS application designed to digitize your physical membership and loyalty cards. Keep your wallet slim and your cards organized in one secure place.</p>
 
-      <h2>Key Features</h2>
-      <ul>
-        <li><strong>Universal Scanner</strong>: Instantly scan physical cards using your device's camera.
-          <ul>
-            <li>Supports <strong>QR Codes</strong>, <strong>EAN-13</strong>, <strong>UPC-A</strong>, and <strong>Code 128</strong>.</li>
-            <li>Includes specific logic to correctly identify UPC-A barcodes that iOS detects as EAN-13 (by handling leading zeros).</li>
-          </ul>
-        </li>
-        <li><strong>High-Quality Rendering</strong>: Generates crisp, scannable barcodes on-screen.
-          <ul>
-            <li><strong>Smart Fallback</strong>: Includes logic to ensure your barcode is always readable. If a specific format generation (e.g., EAN-13) fails due to checksum errors, the app falls back to generating a Code 128 barcode.</li>
-          </ul>
-        </li>
-        <li><strong>Digital Card Wallet</strong>: View your cards with a generated visual layout displaying your name, membership number, and barcode.</li>
-        <li><strong>Privacy Focused</strong>: All processing happens locally on your device using native iOS frameworks.</li>
-      </ul>
+      <p><strong>SmartMembership</strong> is a lightweight and efficient iOS application designed to digitize your physical membership and loyalty cards. Scan a card once, and present a crisp, scannable barcode from your phone at checkout — keep your wallet slim and your cards organized in one secure place.</p>
 
-      <h2>Technical Overview</h2>
-      <p>This project is built using native iOS frameworks to ensure performance and privacy:</p>
-      <ul>
-        <li><strong>Scanning</strong>: Implemented via <code>BarcodeScannerViewController</code> using <code>AVFoundation</code> for real-time capture.</li>
-        <li><strong>Rendering</strong>: Uses <code>BarcodeRenderer</code> with <code>CoreImage</code> to generate barcode images from string data.</li>
-        <li><strong>Card Visualization</strong>: Uses <code>generateCardImage</code> to create composite images of the membership card containing the user's name, card number, and the generated barcode.</li>
-      </ul>
+      <h2>Features</h2>
+      <div class="feat-grid">
+        <div class="feat">
+          <h3>Universal Scanner</h3>
+          <p>Instantly scan physical cards with your camera — QR codes, EAN-13, UPC-A, and Code 128 are all supported.</p>
+        </div>
+        <div class="feat">
+          <h3>Smart Barcode Handling</h3>
+          <p>UPC-A codes that iOS detects as EAN-13 are corrected automatically, and if a barcode format fails to render, the app falls back to a readable alternative.</p>
+        </div>
+        <div class="feat">
+          <h3>Digital Card Wallet</h3>
+          <p>Each card is shown as a clean visual layout with your name, membership number, and barcode — ready to scan.</p>
+        </div>
+        <div class="feat">
+          <h3>Privacy Focused</h3>
+          <p>All scanning and rendering happens locally on your device using native iOS frameworks. Nothing leaves your phone.</p>
+        </div>
+      </div>
 
-      <h2>Usage</h2>
+      <h2>How It Works</h2>
       <ol>
         <li>Tap scan to capture a barcode from a physical card.</li>
-        <li>The app automatically detects the barcode type (including correcting UPC-A codes scanned as EAN-13).</li>
+        <li>The app automatically detects the barcode type, including correcting UPC-A codes scanned as EAN-13.</li>
         <li>Save the card and present your screen at the store checkout.</li>
       </ol>
 
-      <h2>Download</h2>
-      <p><a href="https://apps.apple.com/ca/app/smartmembership777/id6758261270" target="_blank" rel="noopener noreferrer">Download SmartMembership on the App Store</a></p>
+      <h2>How SmartMembership Was Built</h2>
+      <p>The idea is mine alone — I built SmartMembership because my own wallet was full of loyalty cards. The detailed development plan and documentation were managed in Confluence, project progress was tracked with Jira tickets, and testing and debugging were carried out with AI agents and coding assistance. It is a small example of a bigger shift: <strong>we have entered an era where the apps you need are apps you can build yourself.</strong></p>
 
       <h2>Contact</h2>
       <p>For inquiries, email: <a href="mailto:junehong.dominicus@gmail.com">junehong.dominicus@gmail.com</a></p>
 
       <hr>
-      <p><em>Version 1.0.0</em></p>
+      <p>© 2026 June Hong. All rights reserved.</p>
     </article>
   </main>
 
   <footer>
     <div class="footer-links">
-      <a href="../index.html">Home</a> | 
-      <a href="../projects.html">Projects</a> | 
-      <a href="../blog.html">Blog</a> | 
+      <a href="../index.html">Home</a> |
+      <a href="../projects.html">Projects</a> |
+      <a href="../blog.html">Blog</a> |
       <a href="../supports.html">Support</a> |
       <a href="../marketing.html">Marketing</a> |
       <a href="../privacy-policy.html">Privacy Policy</a>
     </div>
-    <p>© 2026 June Hong — Built with plain HTML & CSS</p>
+    <p>© 2026 June Hong — Built with plain HTML &amp; CSS</p>
   </footer>
 </body>
 </html>
